@@ -257,7 +257,10 @@ bool LoadAppSettings(const std::filesystem::path& path, AppSettings& out) {
             }
         }
         Read(v, "progress.game_finished", out.progress.game_finished);
+        if (!v.contains("game.game_plus") && out.progress.game_finished) out.game.game_plus = true;
         Read(v, "progress.night_unlocked", out.progress.night_unlocked);
+        Read(v, "progress.loops_locked", out.progress.loops_locked);
+        Read(v, "progress.concept_checked", out.progress.concept_checked);
         Read(v, "progress.survival_announced", out.progress.survival_announced);
         Read(v, "progress.archive", out.progress.archive);
         Read(v, "progress.archive_backfill", out.progress.archive_backfill);
@@ -446,8 +449,9 @@ bool SaveAppSettings(const std::filesystem::path& path, const AppSettings& s) {
          << "third_person = " << (s.camera.third_person ? 1 : 0) << "\n\n"
          << "[game]\n"
          << "; Game+, shown in the options after the first finished game: 1 plays the content the finishes unlocked, 0 plays the original\n"
-         << "; game (the finishes and the tier stay saved); a change applies from the next loop\n"
+         << "; game (the finishes and the tier stay saved; the default); a change applies from the next loop\n"
          << "game_plus = " << (s.game.game_plus ? 1 : 0) << "\n"
+         << "; TGS 2014 Concept Movie extra loop at the end of New Game+ 3 (requires local concept content): 1 plays it, 0 skips straight to the ending\n"
          << "; the survival night's furthest wave (Game+ tier 4)\n"
          << "survival_best_wave = " << s.game.survival_best_wave << "\n"
          << "; its difficulty: 0 easy (weaker, fewer enemies, more drops), 1 normal, 2 hard (stronger, more of them, fewer drops)\n"
@@ -604,6 +608,10 @@ bool SaveAppSettings(const std::filesystem::path& path, const AppSettings& s) {
          << "game_finished = " << (s.progress.game_finished ? 1 : 0) << "\n"
          << "; the survival night's loop browser entry: 1 once New Game+ 4 is reached or the night is unlocked\n"
          << "night_unlocked = " << (s.progress.night_unlocked ? 1 : 0) << "\n"
+         << "; 1: the loop browser was locked again from the Extras page; the next finished game clears it\n"
+         << "loops_locked = " << (s.progress.loops_locked ? 1 : 0) << "\n"
+         << "; 1: a Concept Movie entry that 1.1.4 opened before New Game+ 3 was finished was taken back (done once)\n"
+         << "concept_checked = " << (s.progress.concept_checked ? 1 : 0) << "\n"
          << "; 1 once the one-time 1.1 menu banner for Survive the Night was shown\n"
          << "survival_announced = " << (s.progress.survival_announced ? 1 : 0) << "\n"
          << "; the Archive's unlocks (release builds): what play reached, by the entries' unlock keys (src/game/archive.cpp)\n"

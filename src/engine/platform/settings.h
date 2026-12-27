@@ -129,7 +129,7 @@ struct AppSettings {
         bool operator==(const Graphics&) const = default;
     } graphics;
     struct Game {
-        bool game_plus = true;
+        bool game_plus = false;
         int survival_best_wave = 0;
         int survival_difficulty = 1;
         std::string survival_profile;
@@ -196,6 +196,8 @@ struct AppSettings {
         uint32_t loops_reached = 0;
         bool game_finished = false;
         bool night_unlocked = false;
+        bool loops_locked = false;
+        bool concept_checked = false;
         bool survival_announced = false;
         std::string archive;
         int archive_backfill = 0;
